@@ -76,8 +76,10 @@ public class AwsPriceImportRds extends
 
 	@Override
 	protected boolean isEnabled(final LocalRdsContext context, final AwsRdsPrice csv) {
+		// The unused capacity reservations have the attributes and the price of the instance, but are not an instance
 		return !"Database Instance".equals(csv.getFamily())
-				|| (isEnabledType(context, csv.getInstanceType()) && isEnabledEngine(context, csv.getEngine()));
+				|| (!Strings.CS.contains(csv.getUsageType(), "UnusedBox")
+						&& isEnabledType(context, csv.getInstanceType()) && isEnabledEngine(context, csv.getEngine()));
 	}
 
 	@Override

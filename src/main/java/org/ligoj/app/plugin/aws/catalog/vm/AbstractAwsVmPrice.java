@@ -28,4 +28,9 @@ public abstract class AbstractAwsVmPrice extends AwsCsvPrice {
 	private String currentGeneration;
 	private String family;
 	private String storage;
+
+	/**
+	 * AWS usage type. Distinguishes the prices sharing the same product attributes: base, multi-AZ, unused capacity...
+	 */
+	private String usageType;
 }

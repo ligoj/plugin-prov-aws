@@ -43,6 +43,7 @@ public abstract class AbstractCsvForBeanEc2<P extends AbstractAwsVmPrice> extend
 		HEADERS_MAPPING.put("Network Performance", "networkPerformance");
 		HEADERS_MAPPING.put("Current Generation", "currentGeneration");
 		HEADERS_MAPPING.put("Product Family", "family");
+		HEADERS_MAPPING.put("usageType", "usageType");
 	}
 
 	/**

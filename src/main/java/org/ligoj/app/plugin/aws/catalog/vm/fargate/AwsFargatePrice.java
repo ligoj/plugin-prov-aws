@@ -15,8 +15,6 @@ import lombok.Setter;
 @Setter
 public class AwsFargatePrice extends AbstractAwsVmOsPrice {
 
-	private String usageType;
-	
 	private double ramGb;
 
 }

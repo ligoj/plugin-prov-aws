@@ -106,6 +106,9 @@ class AwsPriceImportTest extends AbstractServerTest {
 	private ProvInstancePriceRepository ipRepository;
 
 	@Autowired
+	private ProvStoragePriceRepository spRepository;
+
+	@Autowired
 	private ProvContainerPriceRepository cpRepository;
 
 	@Autowired
@@ -362,6 +365,13 @@ class AwsPriceImportTest extends AbstractServerTest {
 		// Check the whole quote
 		final var instance = check(quote, 448.793d, 46.667d);
 		final int subscription = instance.getConfiguration().getSubscription().getId();
+
+		// Check the base storage prices are kept, whatever the multi-AZ and archive variants sharing the same volume name
+		Assertions.assertEquals(0.088d, spRepository.findByExpected("code", "eu-west-1-gp3").getCostGb());
+		Assertions.assertEquals(0.05d, spRepository.findByExpected("code", "eu-west-1-snapshot").getCostGb());
+
+		// Check the unused capacity reservation is not a database price
+		Assertions.assertNull(bpRepository.findBy("code", "UNUSED__________.JRTCKXETXF.6YS6EN2CT7"));
 
 		// Check the v1 only prices
 		bpRepository.findByExpected("code", "OLD_____________.JRTCKXETXF.6YS6EN2CT7");

@@ -63,6 +63,13 @@ public class AwsPriceImportEc2 extends
 	public static final String CONF_ITYPE = ProvAwsPluginResource.KEY + ":instance-type";
 
 	/**
+	 * Usage type of the base price of a volume or a snapshot, such as <code>EU-EBS:VolumeUsage.gp3</code>. The variants
+	 * (multi-AZ, archive, ...) have the same volume type, and must not replace this price.
+	 */
+	private static final Pattern BASE_STORAGE_USAGE = Pattern
+			.compile("(.+-)?EBS:(VolumeUsage(\\.[a-z0-9]+)?|SnapshotUsage)");
+
+	/**
 	 * Mapping from AWS software to standard form.
 	 */
 	private final Map<String, String> mapSoftware = new HashMap<>();
@@ -103,6 +110,11 @@ public class AwsPriceImportEc2 extends
 
 			if (!csv.getFamily().startsWith("Storage")) {
 				log.info("Ignore unknown storage price type {}/{}", csv.getFamily(), csv.getVolume());
+				return;
+			}
+
+			if (!BASE_STORAGE_USAGE.matcher(StringUtils.trimToEmpty(csv.getUsageType())).matches()) {
+				log.info("Ignore storage price variant {}/{}", csv.getFamily(), csv.getUsageType());
 				return;
 			}
 

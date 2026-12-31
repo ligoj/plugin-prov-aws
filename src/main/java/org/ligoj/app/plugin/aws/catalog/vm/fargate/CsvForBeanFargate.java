@@ -22,7 +22,6 @@ public class CsvForBeanFargate extends AbstractCsvForBeanEc2<AwsFargatePrice> {
 	 */
 	private static final Map<String, String> HEADERS_MAPPING = new HashMap<>();
 	static {
-		HEADERS_MAPPING.put("usageType", "usageType");
 		HEADERS_MAPPING.put("Operating System", "os");
 	}
 

@@ -43,7 +43,7 @@ jobs:
           -Dsurefire.useFile=false
           -DbuildVersion=${{ env.RELEASE_VERSION }}
           -Dskip-sonarsource-repo=true
-          -Pjacoco -Djacoco.includes="org.ligoj.app.plugin.prov.aws.*"
+          -Pjacoco -Djacoco.includes="org.ligoj.app.plugin.aws.*"
           -Dsonar.projectKey="org.ligoj.plugin:plugin-prov-aws"
           -Dsonar.javascript.exclusions="node_modules,dist"
           -Dsonar.host.url="https://sonarcloud.io"
